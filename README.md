@@ -1,0 +1,1 @@
+A Cinema web app practice project meant for creating a web app with relevant/popular technologies such as Spring Boot, JWT Security, Swagger and more.
