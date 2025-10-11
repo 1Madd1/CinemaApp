@@ -16,10 +16,10 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Movie {
     UUID id;
-    String movieName;
-    String movieDescription;
-    List<Genre> movieGenres;
-    LocalDate movieReleaseDate;
-    Integer movieDurationInMin;
-
+    String title;
+    String description;
+    List<Genre> genres;
+    LocalDate releaseDate;
+    Integer durationInMin;
+    String posterUrl;
 }

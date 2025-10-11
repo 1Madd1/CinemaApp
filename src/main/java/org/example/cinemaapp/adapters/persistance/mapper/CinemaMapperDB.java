@@ -1,0 +1,21 @@
+package org.example.cinemaapp.adapters.persistance.mapper;
+
+import org.example.cinemaapp.adapters.persistance.dao.CinemaDao;
+import org.example.cinemaapp.core.domain.entity.Cinema;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+
+import java.util.List;
+
+@Mapper
+public interface CinemaMapperDB {
+    CinemaMapperDB INSTANCE = Mappers.getMapper(CinemaMapperDB.class);
+
+    CinemaDao cinemaToCinemaDao(Cinema cinema);
+
+    Cinema cinemaDaoToCinema(CinemaDao cinemaDao);
+
+    List<CinemaDao> cinemaListToCinemaDaoList(List<Cinema> cinemaList);
+
+    List<Cinema> cinemaDaoListToCinemaList(List<CinemaDao> cinemaDaoList);
+}

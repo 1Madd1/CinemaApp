@@ -20,17 +20,20 @@ public class MovieDao {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "movie_name")
-    private String movieName;
+    @Column(name = "title")
+    private String title;
 
-    @Column(name = "movie_description")
-    private String movieDescription;
+    @Column(name = "description")
+    private String description;
 
-    @Column(name = "movie_release_date")
-    LocalDate movieReleaseDate;
+    @Column(name = "release_date")
+    private LocalDate releaseDate;
 
-    @Column(name = "movie_duration_in_min")
-    Integer movieDurationInMin;
+    @Column(name = "duration_in_min")
+    private Integer durationInMin;
+
+    @Column(name = "poster_url")
+    private String posterUrl;
 
     @ElementCollection(targetClass = Genre.class)
     @CollectionTable(

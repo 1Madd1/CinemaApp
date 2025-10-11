@@ -14,9 +14,10 @@ import java.util.UUID;
 @NoArgsConstructor
 public class MovieDto {
     private UUID id;
-    private String movieName;
-    private String movieDescription;
-    private List<Genre> movieGenres;
-    private LocalDate movieReleaseDate;
-    private Integer movieDurationInMin;
+    private String title;
+    private String description;
+    private List<Genre> genres;
+    private LocalDate releaseDate;
+    private Integer durationInMin;
+    private String posterUrl;
 }
