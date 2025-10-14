@@ -8,7 +8,7 @@ import org.example.cinemaapp.core.domain.entity.enums.SeatType;
 
 import java.util.UUID;
 
-@Entity(name = "movie")
+@Entity(name = "seat")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

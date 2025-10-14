@@ -1,8 +1,8 @@
 package org.example.cinemaapp.config;
 
-import org.example.cinemaapp.core.repository.UserRepository;
-import org.example.cinemaapp.core.usecase.UserUseCase;
-import org.example.cinemaapp.core.usecase.impl.UserUseCaseImpl;
+import org.example.cinemaapp.core.repository.*;
+import org.example.cinemaapp.core.usecase.*;
+import org.example.cinemaapp.core.usecase.impl.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -13,6 +13,41 @@ public class UseCaseConfig {
     UserUseCase userUseCase(UserRepository userRepository) {
         return UserUseCaseImpl.builder()
                 .userRepository(userRepository)
+                .build();
+    }
+
+    @Bean
+    MovieUseCase movieUseCase(MovieRepository movieRepository) {
+        return MovieUseCaseImpl.builder()
+                .movieRepository(movieRepository)
+                .build();
+    }
+
+    @Bean
+    CinemaUseCase cinemaUseCase(CinemaRepository cinemaRepository) {
+        return CinemaUseCaseImpl.builder()
+                .cinemaRepository(cinemaRepository)
+                .build();
+    }
+
+    @Bean
+    SeatUseCase seatUseCase(SeatRepository seatRepository) {
+        return SeatUseCaseImpl.builder()
+                .seatRepository(seatRepository)
+                .build();
+    }
+
+    @Bean
+    AuditoriumUseCase auditoriumUseCase(AuditoriumRepository auditoriumRepository) {
+        return AuditoriumUseCaseImpl.builder()
+                .auditoriumRepository(auditoriumRepository)
+                .build();
+    }
+
+    @Bean
+    ShowtimeUseCase showtimeUseCase(ShowtimeRepository showtimeRepository) {
+        return ShowtimeUseCaseImpl.builder()
+                .showtimeRepository(showtimeRepository)
                 .build();
     }
 }

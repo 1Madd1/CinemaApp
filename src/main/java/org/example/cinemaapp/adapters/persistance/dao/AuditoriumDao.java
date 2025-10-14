@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
-@Entity(name = "movie")
+@Entity(name = "auditorium")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

@@ -4,13 +4,12 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.example.cinemaapp.core.domain.value.Money;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-@Entity(name = "movie")
+@Entity(name = "showtime")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

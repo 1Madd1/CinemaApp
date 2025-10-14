@@ -27,12 +27,3 @@ spring:
     generate-ddl: true
   flyway:
     enabled: true
-#  security:
-#    oauth2:
-#      resourceserver:
-#        jwt:
-#          issuer-uri: http://localhost:8080/auth/realms/onlinepcshop-realm
-#
-#logging:
-#  level:
-#    root: info

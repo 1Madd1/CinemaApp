@@ -18,6 +18,5 @@ public class Auditorium {
     UUID id;
     String name;
     Integer totalSeats;
-    String posterUrl;
     Cinema cinema;
 }
