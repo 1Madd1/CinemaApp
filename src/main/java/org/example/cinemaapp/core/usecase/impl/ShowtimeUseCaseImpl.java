@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.cinemaapp.core.domain.entity.Showtime;
 import org.example.cinemaapp.core.repository.ShowtimeRepository;
+import org.example.cinemaapp.core.repository.page.PageObject;
 import org.example.cinemaapp.core.usecase.ShowtimeUseCase;
 
 import java.util.List;
@@ -30,6 +31,11 @@ public class ShowtimeUseCaseImpl implements ShowtimeUseCase {
     @Override
     public List<Showtime> findAllShowtimes() {
         return showtimeRepository.findAllShowtimes();
+    }
+
+    @Override
+    public PageObject<Showtime> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending) {
+        return showtimeRepository.findAllPagedAndSorted(page, size, sortBy, descending);
     }
 
     @Override

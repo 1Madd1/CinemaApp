@@ -26,7 +26,7 @@ public interface SeatMapperApi {
 
     @Named("mapIdToAuditorium")
     default Auditorium mapIdToAuditorium(UUID auditoriumId) {
-        return Auditorium.builder()
+        return auditoriumId == null ? null : Auditorium.builder()
                 .id(auditoriumId)
                 .build();
     }

@@ -7,7 +7,7 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper
+@Mapper(uses = {AuditoriumMapperDB.class})
 public interface CinemaMapperDB {
     CinemaMapperDB INSTANCE = Mappers.getMapper(CinemaMapperDB.class);
 

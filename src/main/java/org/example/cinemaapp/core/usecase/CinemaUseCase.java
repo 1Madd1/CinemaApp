@@ -2,6 +2,8 @@ package org.example.cinemaapp.core.usecase;
 
 
 import org.example.cinemaapp.core.domain.entity.Cinema;
+import org.example.cinemaapp.core.domain.entity.Seat;
+import org.example.cinemaapp.core.repository.page.PageObject;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +30,16 @@ public interface CinemaUseCase {
      * @return List of all cinemas
      */
     List<Cinema> findAllCinemas();
+
+    /**
+     *
+     * @param page the current page of the resulting list of data
+     * @param size the size of a single page
+     * @param sortBy by what value the list should be sorted by
+     * @param descending if true will sort in descending order, otherwise in ascending order
+     * @return a paged and sorted list of cinemas
+     */
+    PageObject<Cinema> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending);
 
 
     /***

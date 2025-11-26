@@ -21,7 +21,7 @@ services:
     networks:
       - cinemaapp-network
     ports:
-      - "5000:80"
+      - "5001:80"
 
 networks:
   cinemaapp-network:

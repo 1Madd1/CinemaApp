@@ -24,9 +24,13 @@ public class UseCaseConfig {
     }
 
     @Bean
-    CinemaUseCase cinemaUseCase(CinemaRepository cinemaRepository) {
+    CinemaUseCase cinemaUseCase(CinemaRepository cinemaRepository,
+                                AuditoriumRepository auditoriumRepository,
+                                SeatRepository seatRepository) {
         return CinemaUseCaseImpl.builder()
                 .cinemaRepository(cinemaRepository)
+                .auditoriumRepository(auditoriumRepository)
+                .seatRepository(seatRepository)
                 .build();
     }
 

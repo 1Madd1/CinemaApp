@@ -11,7 +11,7 @@ import org.mapstruct.factory.Mappers;
 import java.util.List;
 import java.util.UUID;
 
-@Mapper
+@Mapper(uses = {SeatMapperApi.class})
 public interface AuditoriumMapperApi {
 
     AuditoriumMapperApi INSTANCE = Mappers.getMapper(AuditoriumMapperApi.class);
@@ -26,12 +26,12 @@ public interface AuditoriumMapperApi {
 
     @Named("mapIdToCinema")
     default Cinema mapIdToCinema(UUID cinemaId) {
-        return Cinema.builder()
+        return cinemaId == null ? null : Cinema.builder()
                 .id(cinemaId)
                 .build();
     }
 
-    @Mapping(source = "cinemaId", target = "cinema", qualifiedByName = "mapIdToCinema")
+    @Mapping(source = "cinemaId", target = "cinema", qualifiedByName = "mapIdToCinema", ignore = true)
     Auditorium auditoriumDtoToAuditorium(AuditoriumDto auditoriumDto);
 
     List<AuditoriumDto> auditoriumListToAuditoriumDtoList(List<Auditorium> auditoriumList);

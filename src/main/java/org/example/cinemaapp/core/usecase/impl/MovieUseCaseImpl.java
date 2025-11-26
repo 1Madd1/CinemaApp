@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.cinemaapp.core.domain.entity.Movie;
 import org.example.cinemaapp.core.repository.MovieRepository;
+import org.example.cinemaapp.core.repository.page.PageObject;
 import org.example.cinemaapp.core.usecase.MovieUseCase;
 
 import java.util.List;
@@ -30,6 +31,11 @@ public class MovieUseCaseImpl implements MovieUseCase {
     @Override
     public List<Movie> findAllMovies() {
         return movieRepository.findAllMovies();
+    }
+
+    @Override
+    public PageObject<Movie> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending) {
+        return movieRepository.findAllPagedAndSorted(page, size, sortBy, descending);
     }
 
     @Override

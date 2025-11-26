@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.cinemaapp.core.domain.entity.Auditorium;
 import org.example.cinemaapp.core.repository.AuditoriumRepository;
+import org.example.cinemaapp.core.repository.page.PageObject;
 import org.example.cinemaapp.core.usecase.AuditoriumUseCase;
 
 import java.util.List;
@@ -30,6 +31,11 @@ public class AuditoriumUseCaseImpl implements AuditoriumUseCase {
     @Override
     public List<Auditorium> findAllAuditoriums() {
         return auditoriumRepository.findAllAuditoriums();
+    }
+
+    @Override
+    public PageObject<Auditorium> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending) {
+        return auditoriumRepository.findAllPagedAndSorted(page, size, sortBy, descending);
     }
 
     @Override

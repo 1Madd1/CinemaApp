@@ -1,16 +1,12 @@
 package org.example.cinemaapp.core.domain.value;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.Objects;
 
-@Getter
-@Setter
+@Data
 @Builder
 @AllArgsConstructor
 public class Money {

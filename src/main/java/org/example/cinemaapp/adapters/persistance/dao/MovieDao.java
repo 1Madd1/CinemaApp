@@ -37,7 +37,7 @@ public class MovieDao {
 
     @ElementCollection(targetClass = Genre.class)
     @CollectionTable(
-            name = "public.movie_genres",
+            name = "movie_genres",
             joinColumns = @JoinColumn(name = "movie_id")
     )
     @Enumerated(EnumType.STRING)

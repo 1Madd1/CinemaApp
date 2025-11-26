@@ -1,8 +1,9 @@
 create extension if not exists pgcrypto;
 
-create table if not exists public.user(
+create table if not exists public.users(
     id UUID not null,
     email text not null,
+    username VARCHAR(60) not null,
     first_name VARCHAR(60) not null,
     last_name VARCHAR(60) not null,
     user_role VARCHAR(60) not null,
@@ -33,8 +34,8 @@ create table if not exists public.movie(
 
 create table if not exists public.movie_genres (
     movie_id UUID not null,
-    genre VARCHAR(50) not null,
-    primary key (movie_id, genre),
+    genres VARCHAR(50) not null,
+    primary key (movie_id, genres),
     foreign key (movie_id) references public.movie (id) on delete cascade
 );
 
@@ -77,12 +78,12 @@ insert into public.movie (id, title, description, release_date, duration_in_min,
 insert into public.movie (id, title, description, release_date, duration_in_min, poster_url) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'Movie2', 'Description2', '2020-07-03', 134, 'Poster url2');
 insert into public.movie (id, title, description, release_date, duration_in_min, poster_url) values ('79358670-1308-45e2-8e69-6935544f3479', 'Movie3', 'Description3', '2022-08-23', 109, 'Poster url3');
 
-insert into public.movie_genre (movie_id, genre) values ('0dd77a39-edfa-4363-b392-0fcb41ce4e8b', 'ROMANCE');
-insert into public.movie_genre (movie_id, genre) values ('0dd77a39-edfa-4363-b392-0fcb41ce4e8b', 'TRAGEDY');
-insert into public.movie_genre (movie_id, genre) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'ACTION');
-insert into public.movie_genre (movie_id, genre) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'COMEDY');
-insert into public.movie_genre (movie_id, genre) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'SCIFI');
-insert into public.movie_genre (movie_id, genre) values ('79358670-1308-45e2-8e69-6935544f3479', 'HORROR');
+insert into public.movie_genres (movie_id, genres) values ('0dd77a39-edfa-4363-b392-0fcb41ce4e8b', 'ROMANCE');
+insert into public.movie_genres (movie_id, genres) values ('0dd77a39-edfa-4363-b392-0fcb41ce4e8b', 'TRAGEDY');
+insert into public.movie_genres (movie_id, genres) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'ACTION');
+insert into public.movie_genres (movie_id, genres) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'COMEDY');
+insert into public.movie_genres (movie_id, genres) values ('83674366-f708-417d-ac08-4bf334ae2b15', 'SCIFI');
+insert into public.movie_genres (movie_id, genres) values ('79358670-1308-45e2-8e69-6935544f3479', 'HORROR');
 
 insert into public.auditorium (id, name, total_seats, cinema_id) values ('68e06cc0-0ef7-416d-aeef-e7845d47d8bc', 'C1Auditorium1', 35, '6f6e141e-7e31-4203-be6f-dfdef0edc2bf');
 insert into public.auditorium (id, name, total_seats, cinema_id) values ('9b11dede-83c0-465f-a336-98901de2bcdb', 'C1Auditorium2', 30, '6f6e141e-7e31-4203-be6f-dfdef0edc2bf');

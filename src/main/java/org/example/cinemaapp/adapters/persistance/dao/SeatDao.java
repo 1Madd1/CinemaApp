@@ -1,17 +1,16 @@
 package org.example.cinemaapp.adapters.persistance.dao;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.example.cinemaapp.core.domain.entity.enums.SeatType;
 
 import java.util.UUID;
 
 @Entity(name = "seat")
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
+@ToString(exclude = "auditorium")
+@EqualsAndHashCode(exclude = "auditorium")
 public class SeatDao {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -27,6 +26,8 @@ public class SeatDao {
     @Column(name = "seat_type")
     private SeatType seatType;
 
-    @ManyToOne
-    private AuditoriumDao auditoriumDao;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "auditorium_id")
+    @JsonBackReference
+    private AuditoriumDao auditorium;
 }

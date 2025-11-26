@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.cinemaapp.core.domain.entity.User;
 import org.example.cinemaapp.core.repository.UserRepository;
+import org.example.cinemaapp.core.repository.page.PageObject;
 import org.example.cinemaapp.core.usecase.UserUseCase;
 
 import java.util.List;
@@ -30,6 +31,11 @@ public class UserUseCaseImpl implements UserUseCase {
     @Override
     public List<User> findAllUsers() {
         return userRepository.findAllUsers();
+    }
+
+    @Override
+    public PageObject<User> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending) {
+        return userRepository.findAllPagedAndSorted(page, size, sortBy, descending);
     }
 
     @Override

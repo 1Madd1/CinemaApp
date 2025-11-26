@@ -12,13 +12,13 @@ public interface MoneyMapper {
     MoneyMapper INSTANCE = Mappers.getMapper(MoneyMapper.class);
 
     @Named("mapMoneyToCurrency")
-    default String mapMoneyToCurrency(Money dug) {
-        return dug == null ? "RSD" : dug.getCurrency().getCurrencyCode();
+    default String mapMoneyToCurrency(Money price) {
+        return price == null ? "RSD" : price.getCurrency().getCurrencyCode();
     }
 
     @Named("mapMoneyToValue")
-    default BigDecimal mapMoneyToValue(Money dug) {
-        return dug == null ? BigDecimal.valueOf(0) : dug.getAmount();
+    default BigDecimal mapMoneyToValue(Money price) {
+        return price == null ? BigDecimal.valueOf(0) : price.getAmount();
     }
 
 }
