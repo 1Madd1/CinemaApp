@@ -4,9 +4,7 @@ import org.example.cinemaapp.adapters.persistance.dao.AuditoriumDao;
 import org.example.cinemaapp.adapters.persistance.dao.CinemaDao;
 import org.example.cinemaapp.core.domain.entity.Auditorium;
 import org.example.cinemaapp.core.domain.entity.Cinema;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Named;
+import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;
 
 import java.util.List;
@@ -30,4 +28,11 @@ public interface AuditoriumMapperDB {
     List<AuditoriumDao> auditoriumListToAuditoriumDaoList(List<Auditorium> auditoriumList);
 
     List<Auditorium> auditoriumDaoListToAuditoriumList(List<AuditoriumDao> auditoriumDaoList);
+
+    @AfterMapping
+    default void linkSeats(@MappingTarget AuditoriumDao auditoriumDao) {
+        if (auditoriumDao.getSeats() != null) {
+            auditoriumDao.getSeats().forEach(s -> auditoriumDao.addSeat(s));
+        }
+    }
 }

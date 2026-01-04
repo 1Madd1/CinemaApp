@@ -8,6 +8,7 @@ import org.example.cinemaapp.core.repository.SeatRepository;
 import org.example.cinemaapp.core.repository.page.PageObject;
 import org.example.cinemaapp.core.usecase.SeatUseCase;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,13 +25,36 @@ public class SeatUseCaseImpl implements SeatUseCase {
     }
 
     @Override
+    public List<Seat> createSeats(List<Seat> seatList) {
+        List<Seat> newSeatList = new ArrayList<>();
+        for (Seat seat : seatList) {
+            newSeatList.add(seatRepository.saveSeat(seat));
+        }
+        return newSeatList;
+    }
+
+    @Override
     public Seat updateSeat(Seat seat) {
         return seatRepository.saveSeat(seat);
     }
 
     @Override
+    public List<Seat> updateSeats(List<Seat> seatList) {
+        List<Seat> updatedSeatList = new ArrayList<>();
+        for (Seat seat : seatList) {
+            updatedSeatList.add(seatRepository.saveSeat(seat));
+        }
+        return updatedSeatList;
+    }
+
+    @Override
     public List<Seat> findAllSeats() {
         return seatRepository.findAllSeats();
+    }
+
+    @Override
+    public List<Seat> findAllSeatsByAuditoriumId(UUID auditoriumId) {
+        return seatRepository.findAllSeatsByAuditoriumId(auditoriumId);
     }
 
     @Override
@@ -51,5 +75,10 @@ public class SeatUseCaseImpl implements SeatUseCase {
     @Override
     public void deleteSeat(UUID id) {
         seatRepository.deleteSeat(id);
+    }
+
+    @Override
+    public void deleteAllSeatsByAuditoriumId(UUID auditoriumId) {
+        seatRepository.deleteAllSeatsByAuditoriumId(auditoriumId);
     }
 }

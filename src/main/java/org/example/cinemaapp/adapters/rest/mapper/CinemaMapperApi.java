@@ -15,7 +15,7 @@ public interface CinemaMapperApi {
 
     CinemaDto cinemaToCinemaDto(Cinema cinema);
 
-    @Mapping(target = "auditoriums", ignore = true)
+//    @Mapping(target = "auditoriums", ignore = true)
     Cinema cinemaDtoToCinema(CinemaDto cinemaDto);
 
     List<CinemaDto> cinemaListToCinemaDtoList(List<Cinema> cinemaList);

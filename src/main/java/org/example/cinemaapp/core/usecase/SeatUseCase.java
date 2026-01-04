@@ -2,7 +2,6 @@ package org.example.cinemaapp.core.usecase;
 
 
 import org.example.cinemaapp.core.domain.entity.Seat;
-import org.example.cinemaapp.core.domain.entity.Showtime;
 import org.example.cinemaapp.core.repository.page.PageObject;
 
 import java.util.List;
@@ -11,12 +10,20 @@ import java.util.UUID;
 
 public interface SeatUseCase {
     /***
-     *  Create and persist an agent
+     *  Create and persist a seat
      *
      * @param seat newly created seat
      * @return Valid seat object with id
      */
     Seat createSeat(Seat seat);
+
+    /***
+     *  Create and persist a list of seats
+     *
+     * @param seatList list of newly created seats
+     * @return List of valid seat objects with id
+     */
+    List<Seat> createSeats(List<Seat> seatList);
 
     /***
      *  Update seat data fields
@@ -26,10 +33,23 @@ public interface SeatUseCase {
     Seat updateSeat(Seat seat);
 
     /***
+     *  Update list of seats data fields
+     * @param seatList must be a valid list of seats object with valid id's
+     * @return List of updated seat objects
+     */
+    List<Seat> updateSeats(List<Seat> seatList);
+
+    /***
      *
      * @return List of all seats
      */
     List<Seat> findAllSeats();
+
+    /***
+     * @param auditoriumId must be a valid auditorium id
+     * @return List of all seats
+     */
+    List<Seat> findAllSeatsByAuditoriumId(UUID auditoriumId);
 
     /**
      *
@@ -63,4 +83,10 @@ public interface SeatUseCase {
      * @param id must be a valid
      */
     void deleteSeat(UUID id);
+
+    /***
+     * Delete all seats with specified auditorium id
+     * @param auditoriumId must be a valid
+     */
+    void deleteAllSeatsByAuditoriumId(UUID auditoriumId);
 }

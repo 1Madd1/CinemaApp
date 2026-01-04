@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public interface ShowtimeUseCase {
     /***
-     *  Create and persist an agent
+     *  Create and persist a showtime
      *
      * @param showtime newly created showtime
      * @return Valid showtime object with id

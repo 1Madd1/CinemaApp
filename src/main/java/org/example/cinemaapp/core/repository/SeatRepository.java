@@ -11,6 +11,8 @@ import java.util.UUID;
 public interface SeatRepository {
     List<Seat> findAllSeats();
 
+    List<Seat> findAllSeatsByAuditoriumId(UUID auditoriumId);
+
     PageObject<Seat> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending);
 
     PageObject<Seat> findAllPagedAndSortedByAuditoriumId(UUID auditoriumId, int page, int size, String sortBy, boolean descending);
@@ -20,4 +22,6 @@ public interface SeatRepository {
     Seat saveSeat(Seat seat);
 
     void deleteSeat(UUID id);
+
+    void deleteAllSeatsByAuditoriumId(UUID auditoriumId);
 }

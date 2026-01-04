@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public interface MovieUseCase {
     /***
-     *  Create and persist an agent
+     *  Create and persist a movie
      *
      * @param movie newly created movie
      * @return Valid movie object with id

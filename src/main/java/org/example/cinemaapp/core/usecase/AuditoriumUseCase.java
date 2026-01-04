@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public interface AuditoriumUseCase {
     /***
-     *  Create and persist an agent
+     *  Create and persist an auditorium
      *
      * @param auditorium newly created auditorium
      * @return Valid auditorium object with id

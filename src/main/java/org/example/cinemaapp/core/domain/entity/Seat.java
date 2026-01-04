@@ -1,5 +1,7 @@
 package org.example.cinemaapp.core.domain.entity;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,8 +19,12 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Seat {
     UUID id;
+    @NotBlank
     String rowLabel;
+    @NotNull
     SeatType seatType;
+    @NotNull
     Integer seatNumber;
+    @NotNull
     Auditorium auditorium;
 }

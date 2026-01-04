@@ -31,7 +31,8 @@ public interface AuditoriumMapperApi {
                 .build();
     }
 
-    @Mapping(source = "cinemaId", target = "cinema", qualifiedByName = "mapIdToCinema", ignore = true)
+//    @Mapping(source = "cinemaId", target = "cinema", qualifiedByName = "mapIdToCinema", ignore = true)
+    @Mapping(source = "cinemaId", target = "cinema", qualifiedByName = "mapIdToCinema")
     Auditorium auditoriumDtoToAuditorium(AuditoriumDto auditoriumDto);
 
     List<AuditoriumDto> auditoriumListToAuditoriumDtoList(List<Auditorium> auditoriumList);

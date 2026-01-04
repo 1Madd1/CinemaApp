@@ -28,6 +28,11 @@ public class SeatRepositoryImpl implements SeatRepository {
     }
 
     @Override
+    public List<Seat> findAllSeatsByAuditoriumId(UUID auditoriumId) {
+        return SeatMapperDB.INSTANCE.seatDaoListToSeatList(seatJpaRepository.findAllByAuditoriumId(auditoriumId));
+    }
+
+    @Override
     public PageObject<Seat> findAllPagedAndSorted(int page, int size, String sortBy, boolean descending) {
         Sort sort = descending ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
         Page<SeatDao> result = seatPagingAndSortingRepository.findAll(PageRequest.of(page, size, sort));
@@ -62,5 +67,10 @@ public class SeatRepositoryImpl implements SeatRepository {
     @Override
     public void deleteSeat(UUID id) {
         seatJpaRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAllSeatsByAuditoriumId(UUID auditoriumId) {
+        seatJpaRepository.deleteAllByAuditoriumId(auditoriumId);
     }
 }

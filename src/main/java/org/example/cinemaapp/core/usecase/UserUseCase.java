@@ -10,7 +10,7 @@ import java.util.UUID;
 
 public interface UserUseCase {
     /***
-     *  Create and persist an agent
+     *  Create and persist a user
      *
      * @param user newly created user
      * @return Valid user object with id
